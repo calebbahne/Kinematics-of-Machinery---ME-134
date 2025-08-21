@@ -1,0 +1,422 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>angVeloFourbar_w3_w4_vA_vBA_vB</title>
+<meta name="generator" content="MATLAB 24.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2025-03-10">
+<meta name="DC.source" content="angVeloFourbar_w3_w4_vA_vBA_vB.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#2">User Input</a>
+</li>
+<li>
+<a href="#3">Position Code</a>
+</li>
+<li>
+<a href="#5">Additional code for PA on coupler</a>
+</li>
+<li>
+<a href="#6">Velocity Code</a>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% Angular and linear velocity calculator for general fourbar</span>
+<span class="comment">% Includes position code</span>
+<span class="comment">% Caleb Bahne</span>
+
+<span class="comment">% Calculates omega3,4 (w3,w4) for general fourbar</span>
+<span class="comment">% Uses these w3 and w4 to find linear velocities of A (23) and B (34)</span>
+<span class="comment">% Also calculates vB/A</span>
+clc; clear;
+</pre>
+<h2 id="2">User Input</h2>
+<p>Position</p>
+<pre class="codeinput">a = 40;
+b = 120;
+c = 80;
+d = 100;
+th2 = 40;
+
+<span class="comment">%Additional Position</span>
+thPA = 45; <span class="comment">% angle between P and A</span>
+delta = 0; <span class="comment">% Angle between GCS and LCS</span>
+p = 5; <span class="comment">% distance from A to P on link 3</span>
+
+<span class="comment">% Velocity</span>
+w2 = 25; <span class="comment">% rad/sec</span>
+</pre>
+<h2 id="3">Position Code</h2>
+<p>
+<b>Solve for th3, th4</b>
+</p>
+<pre class="codeinput">
+<span class="comment">% Calculate K values</span>
+K1 = d./a;
+K2 = d./c;
+K3 = (a.^2-b.^2+c.^2+d.^2)./(2.*a.*c);
+K4 = d./b;
+K5 = (c.^2-a.^2-b.^2-d.^2)./(2.*a.*b);
+
+<span class="comment">% Calculate A-F</span>
+A = cosd(th2)-K1-K2.*cosd(th2)+K3; <span class="comment">% use cosd and sind every time*</span>
+B = -2*sind(th2);
+C = K1-(K2+1).*cosd(th2)+K3;
+D = cosd(th2)-K1+K4.*cosd(th2)+K5; <span class="comment">% Don't actually need dots here</span>
+E = -2.*sind(th2);
+F = K1+(K4-1).*cosd(th2)+K5;
+
+<span class="comment">% Calculate theta values</span>
+th4_1 = 2*atand(((-B+sqrt(B.^2-4*A.*C))./(2*A))); <span class="comment">% Crossed+: coupler (L3) above X</span>
+th4_2 = 2*atand(((-B-sqrt(B.^2-4*A.*C))./(2*A))); <span class="comment">% Open-: coupler below x axis</span>
+<span class="comment">% th4 at joint between links 1 and 4</span>
+
+th3_1 = 2*atand((-E+sqrt(E.^2-4*D.*F))./(2.*D)); <span class="comment">% Crossed+</span>
+th3_2 = 2*atand((-E-sqrt(E.^2-4*D.*F))./(2.*D)); <span class="comment">% Open-</span>
+<span class="comment">% th3 at joint between links 2 and 3</span>
+</pre>
+<p>Calculate the transmission angle</p>
+<pre class="codeinput">th_trans1 = abs(th3_1-th4_1); <span class="comment">% Crossed</span>
+th_trans2 = abs(th3_2-th4_2); <span class="comment">% Open</span>
+
+<span class="keyword">if</span> th_trans1 &lt; 90 <span class="comment">% Crossed</span>
+    mu1 = th_trans1;
+<span class="keyword">else</span>
+    mu1 = 180-th_trans1;
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> th_trans2 &lt; 90 <span class="comment">% Open</span>
+    mu2 = th_trans2;
+<span class="keyword">else</span>
+    mu2 = 180-th_trans2;
+<span class="keyword">end</span>
+</pre>
+<h2 id="5">Additional code for PA on coupler</h2>
+<pre class="codeinput">
+<span class="comment">%{
+</span><span class="comment">% Set up the Euler form
+</span><span class="comment">% Must convert to radians first. ***
+</span><span class="comment">PA = 8.9; % length between P and A
+</span><span class="comment">Rp = a.*exp(1j.*deg2rad(th2)) + PA.*exp(1j.*deg2rad(th3_2+thPA)); % use open condition here
+</span><span class="comment">
+</span><span class="comment">% Separate real and imaginary form
+</span><span class="comment">Rpx = real(Rp);
+</span><span class="comment">Rpy = imag(Rp);
+</span><span class="comment">
+</span><span class="comment">% Find the absolute positions with the delta form
+</span><span class="comment">RX = Rpx.*cosd(delta)-Rpy.*sind(delta);
+</span><span class="comment">RY = Rpx.*sind(delta)+Rpy.*cosd(delta);
+</span><span class="comment">
+</span><span class="comment">% Plot the results
+</span><span class="comment">plot(RX, RY);
+</span><span class="comment">title('Path of Point P (GCS)');
+</span><span class="comment">xlabel('X Position (in)');
+</span><span class="comment">ylabel('Y Position (in)');
+</span><span class="comment">grid on;
+</span><span class="comment">%}</span>
+</pre>
+<h2 id="6">Velocity Code</h2>
+<p>Calculate angular velocities</p>
+<pre class="codeinput">w3_op = a.*w2./b.*sind(th4_2-th2)./sind(th3_2-th4_2) <span class="comment">% Open</span>
+w3_cr = a.*w2./b.*sind(th4_2-th2)./sind(th3_1-th4_1); <span class="comment">% Crossed</span>
+
+w4_op = a.*w2./c.*sind(th2-th3_2)./sind(th4_2-th3_2) <span class="comment">% Open</span>
+w4_cr = a.*w2./c.*sind(th2-th3_1)./sind(th4_1-th3_1); <span class="comment">% Crossed</span>
+</pre>
+<pre class="codeoutput">
+w3_op =
+
+   -4.1209
+
+
+w4_op =
+
+    6.9980
+
+</pre>
+<p>Calculate vA Calculate linear velocities (need open and crossed)</p>
+<pre class="codeinput">vA = a.*w2.*(-sind(th2)+1j.*cosd(th2)); <span class="comment">%a.*w2.*1j.*exp(1j.*deg2rad(th2))</span>
+vA_mag = abs(vA);
+vA_angle = rad2deg(angle(vA)); <span class="comment">% wrt positive x</span>
+<span class="comment">% Note: vA same whether open or crossed.</span>
+</pre>
+<p>Calculate vBA Open vBA</p>
+<pre class="codeinput">vBA_op = b.*w3_op.*(-sind(th3_2)+1j.*cosd(th3_2));
+vBA_op_mag = abs(vBA_op);
+vBA_op_angle = rad2deg(angle(vBA_op));
+
+<span class="comment">% Crossed vBA</span>
+vBA_cr = b.*w3_cr.*(-sind(th3_1)+1j.*cosd(th3_1));
+vBA_cr_mag = abs(vBA_cr);
+vBA_cr_angle = rad2deg(angle(vBA_cr));
+</pre>
+<p>Calculate vB Open vB</p>
+<pre class="codeinput">vB_op = c.*w4_op.*(-sind(th4_2)+1j.*cosd(th4_2));
+vB_op_mag = abs(vB_op);
+vB_op_angle = rad2deg(angle(vB_op)); <span class="comment">% degrees</span>
+
+<span class="comment">% Crossed vB</span>
+vB_cr = c.*w4_op.*(-sind(th4_1)+1j.*cosd(th4_1));
+vB_cr_mag = abs(vB_cr);
+vB_cr_angle = rad2deg(angle(vB_cr));
+</pre>
+<p>Calculate vPA, relative velocity of P wrt A on link 3 Open vPA</p>
+<pre class="codeinput">vPA_op = p.*w3_op.*(-sind(th3_2)+1j.*cosd(th3_2)); <span class="comment">% Velocity of P wrt A</span>
+vPA_op_mag = abs(vPA_op);
+vPA_op_angle = rad2deg(angle(vPA_op));
+
+<span class="comment">% Crossed vPA</span>
+vPA_cr = p.*w3_cr.*(-sind(th3_1)+1j.*cosd(th3_1)); <span class="comment">% Velocity of P wrt A</span>
+vPA_cr_mag = abs(vPA_cr);
+vPA_cr_angle = rad2deg(angle(vPA_cr));
+</pre>
+<p>Calculate vP ----- Double check** Open vP</p>
+<pre class="codeinput">vP_op = vA+vPA_op; <span class="comment">%%%%%%</span>
+vP_op_mag = abs(vP_op);
+vP_op_angle = rad2deg(angle(vP_op));
+
+<span class="comment">% Open vP</span>
+vP_cr = vA+vPA_cr; <span class="comment">%%%%%%%</span>
+vP_cr_mag = abs(vP_cr);
+vP_cr_angle = rad2deg(angle(vP_cr));
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+% Angular and linear velocity calculator for general fourbar
+% Includes position code
+% Caleb Bahne
+
+% Calculates omega3,4 (w3,w4) for general fourbar
+% Uses these w3 and w4 to find linear velocities of A (23) and B (34)
+% Also calculates vB/A
+clc; clear;
+
+%% User Input
+% Position
+a = 40;
+b = 120;
+c = 80;
+d = 100;
+th2 = 40;
+
+%Additional Position
+thPA = 45; % angle between P and A
+delta = 0; % Angle between GCS and LCS
+p = 5; % distance from A to P on link 3
+
+% Velocity
+w2 = 25; % rad/sec
+
+%% Position Code
+% *Solve for th3, th4*
+
+% Calculate K values
+K1 = d./a;
+K2 = d./c;
+K3 = (a.^2-b.^2+c.^2+d.^2)./(2.*a.*c);
+K4 = d./b;
+K5 = (c.^2-a.^2-b.^2-d.^2)./(2.*a.*b);
+
+% Calculate A-F
+A = cosd(th2)-K1-K2.*cosd(th2)+K3; % use cosd and sind every time*
+B = -2*sind(th2);
+C = K1-(K2+1).*cosd(th2)+K3;
+D = cosd(th2)-K1+K4.*cosd(th2)+K5; % Don't actually need dots here
+E = -2.*sind(th2);
+F = K1+(K4-1).*cosd(th2)+K5;
+
+% Calculate theta values
+th4_1 = 2*atand(((-B+sqrt(B.^2-4*A.*C))./(2*A))); % Crossed+: coupler (L3) above X
+th4_2 = 2*atand(((-B-sqrt(B.^2-4*A.*C))./(2*A))); % Open-: coupler below x axis
+% th4 at joint between links 1 and 4
+
+th3_1 = 2*atand((-E+sqrt(E.^2-4*D.*F))./(2.*D)); % Crossed+
+th3_2 = 2*atand((-E-sqrt(E.^2-4*D.*F))./(2.*D)); % Open-
+% th3 at joint between links 2 and 3
+
+%% 
+% Calculate the transmission angle
+th_trans1 = abs(th3_1-th4_1); % Crossed
+th_trans2 = abs(th3_2-th4_2); % Open
+
+if th_trans1 < 90 % Crossed
+    mu1 = th_trans1; 
+else
+    mu1 = 180-th_trans1;
+end
+
+if th_trans2 < 90 % Open
+    mu2 = th_trans2;
+else
+    mu2 = 180-th_trans2;
+end
+
+%% Additional code for PA on coupler
+%{
+% Set up the Euler form
+% Must convert to radians first. ***
+PA = 8.9; % length between P and A
+Rp = a.*exp(1j.*deg2rad(th2)) + PA.*exp(1j.*deg2rad(th3_2+thPA)); % use open condition here
+
+% Separate real and imaginary form
+Rpx = real(Rp);
+Rpy = imag(Rp);
+
+% Find the absolute positions with the delta form
+RX = Rpx.*cosd(delta)-Rpy.*sind(delta);
+RY = Rpx.*sind(delta)+Rpy.*cosd(delta);
+
+% Plot the results
+plot(RX, RY);
+title('Path of Point P (GCS)');
+xlabel('X Position (in)');
+ylabel('Y Position (in)');
+grid on;
+%}
+
+%% Velocity Code
+% Calculate angular velocities
+w3_op = a.*w2./b.*sind(th4_2-th2)./sind(th3_2-th4_2) % Open
+w3_cr = a.*w2./b.*sind(th4_2-th2)./sind(th3_1-th4_1); % Crossed
+
+w4_op = a.*w2./c.*sind(th2-th3_2)./sind(th4_2-th3_2) % Open
+w4_cr = a.*w2./c.*sind(th2-th3_1)./sind(th4_1-th3_1); % Crossed
+
+%%
+% Calculate vA
+% Calculate linear velocities (need open and crossed)
+vA = a.*w2.*(-sind(th2)+1j.*cosd(th2)); %a.*w2.*1j.*exp(1j.*deg2rad(th2))
+vA_mag = abs(vA);
+vA_angle = rad2deg(angle(vA)); % wrt positive x
+% Note: vA same whether open or crossed.
+
+%%
+% Calculate vBA
+% Open vBA
+vBA_op = b.*w3_op.*(-sind(th3_2)+1j.*cosd(th3_2));
+vBA_op_mag = abs(vBA_op);
+vBA_op_angle = rad2deg(angle(vBA_op));
+
+% Crossed vBA
+vBA_cr = b.*w3_cr.*(-sind(th3_1)+1j.*cosd(th3_1));
+vBA_cr_mag = abs(vBA_cr);
+vBA_cr_angle = rad2deg(angle(vBA_cr));
+
+%% 
+% Calculate vB
+% Open vB
+vB_op = c.*w4_op.*(-sind(th4_2)+1j.*cosd(th4_2));
+vB_op_mag = abs(vB_op);
+vB_op_angle = rad2deg(angle(vB_op)); % degrees
+
+% Crossed vB
+vB_cr = c.*w4_op.*(-sind(th4_1)+1j.*cosd(th4_1));
+vB_cr_mag = abs(vB_cr);
+vB_cr_angle = rad2deg(angle(vB_cr));
+
+%%
+% Calculate vPA, relative velocity of P wrt A on link 3
+% Open vPA
+vPA_op = p.*w3_op.*(-sind(th3_2)+1j.*cosd(th3_2)); % Velocity of P wrt A
+vPA_op_mag = abs(vPA_op);
+vPA_op_angle = rad2deg(angle(vPA_op));
+
+% Crossed vPA
+vPA_cr = p.*w3_cr.*(-sind(th3_1)+1j.*cosd(th3_1)); % Velocity of P wrt A
+vPA_cr_mag = abs(vPA_cr);
+vPA_cr_angle = rad2deg(angle(vPA_cr));
+
+%% 
+% Calculate vP REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- Double check**
+% Open vP
+vP_op = vA+vPA_op; %%%%%%
+vP_op_mag = abs(vP_op);
+vP_op_angle = rad2deg(angle(vP_op));
+
+% Open vP
+vP_cr = vA+vPA_cr; %%%%%%%
+vP_cr_mag = abs(vP_cr);
+vP_cr_angle = rad2deg(angle(vP_cr));
+##### SOURCE END #####
+-->
+</body>
+</html>

@@ -1,0 +1,25 @@
+%% crank-slider th3 calculator
+% Caleb Bahne
+
+%%
+% *Angle calculator for th3 and d of crank slider (degrees)*
+
+% a,b,d = side lengths (a = L1, b = L2,... CW from driving)
+% c is the offset (negative is down)
+% th4 is fixed, unchanging
+% d can change based on left right (negative if left of O2)
+clc; clear;
+
+%%
+% *User Inputs*
+a = 1.4;
+b = 4;
+c = 1;
+th2 = 45;
+
+%% 
+% *Calculate Theta3, d*
+th3_1 = asind((a.*sind(th2)-c)/b) % crossed (d = pos, slider on right of O2)
+th3_2 = asind(-(a.*sind(th2)-c)/b) + 180 % open (d = neg, slider on left)
+d_1 = a.*cosd(th2)-b.*cosd(th3_1) % crossed (left of O2)
+d_2 = a.*cosd(th2)-b.*cosd(th3_2) % open (right of O2)

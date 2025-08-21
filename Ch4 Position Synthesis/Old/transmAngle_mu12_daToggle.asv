@@ -1,0 +1,19 @@
+% Transmission angle calculator when a and d are toggled
+% Caleb Bahne
+
+%% 
+% *Solves for minimum transmission angle mu1 or mu2 between links 3 and 4*
+
+% Given a, b, c, d
+a = 2;
+b = 6;
+c = 4;
+d = 7;
+% gamma = angle between 3 and 4
+
+% Overlapped case: OA overlaps OO
+mu1 = acosd((b^2+c^2-(b-a)^2)/(2*b*c));
+
+if mu1 > 90
+    mu2 = 180 - 
+
