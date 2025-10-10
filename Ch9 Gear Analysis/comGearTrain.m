@@ -4,9 +4,11 @@
 %  PURPOSE:
 %  Finds all integer gear tooth combinations (pinion1, gear1, pinion2, gear2)
 %  that achieve a desired overall ratio within a specified tolerance.
+% 
+%  Useful when gear ratio > 10 to reduce tooth decay.
 %
-%  Adds geometric logic to calculate the minimum allowable number of
-%  pinion teeth based on pressure angle, module, and tooth profile
+%  Calculates the minimum allowable number of pinion teeth 
+%  based on pressure angle, module, and tooth profile
 %  to avoid undercutting.
 %
 %  --------------------------------------------------------------
