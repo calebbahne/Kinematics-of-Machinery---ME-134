@@ -24,7 +24,7 @@
 clc; clear; close all;
 
 %% ---------------- USER INPUTS ----------------
-Ratio = 5;            % Desired gear ratio (>1 means reduction; keep Ratio < 10)
+Ratio = 4.25;            % Desired gear ratio (>1 means reduction; keep Ratio < 10)
 
 module = 2.5;         % [mm] Metric module
 phi = 20;             % [deg] Pressure angle
